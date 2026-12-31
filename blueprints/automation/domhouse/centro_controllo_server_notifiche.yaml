@@ -1,0 +1,140 @@
+blueprint:
+  name: Centro Controllo Server - Notifiche (DomHouse.it)
+  description: >
+    Invia le notifiche del Centro Controllo Server (alert temperatura/CPU/RAM/disco,
+    SSL, ventola rack, avvio HA, login errato, aggiornamenti, backup, riavvii, report)
+    ai telefoni scelti. Sostituisce il vecchio notify "Gruppo Centro Server".
+    Un'unica automazione vale per Home Assistant e per tutti i server.
+
+
+    ⚙️ **Versione**: 1.1.0
+
+
+    👨‍💻 **Sviluppatore**: Salvatore Lentini
+
+
+    🌐 **Sito Web**: [www.domhouse.it](https://domhouse.it)
+  domain: automation
+  author: DomHouse.it
+  source_url: https://github.com/SalvatoreITA/Centro-Controllo-Server/blob/main/blueprints/automation/domhouse/centro_controllo_server_notifiche.yaml
+  homeassistant:
+    min_version: 2024.12.0
+  input:
+    push_devices:
+      name: Dispositivi notifica push (App Home Assistant)
+      description: Telefoni/tablet con l'app Home Assistant che ricevono le notifiche.
+      default: []
+      selector:
+        device:
+          integration: mobile_app
+          multiple: true
+    push_services:
+      name: Altri servizi notifica push (Opzionale / Avanzato)
+      description: >
+        Altri servizi notify (es. notify.telegram_custom o un gruppo notify).
+        Va bene anche senza "notify." davanti.
+      default: []
+      selector:
+        select:
+          options: []
+          multiple: true
+          custom_value: true
+    tipi:
+      name: Notifiche da inviare
+      description: Il report finisce sempre anche nelle notifiche persistenti di HA.
+      default:
+        - avvio
+        - login
+        - backup
+        - aggiornamento_core
+        - aggiornamento_supervisor
+        - aggiornamento_os
+        - aggiornamento_addon
+        - aggiornamento_hacs
+        - riavvio_ha
+        - alert_temperatura
+        - alert_cpu
+        - alert_ram
+        - alert_disco
+        - ssl
+        - ventola_on
+        - ventola_off
+        - riavvio_server
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Avvio Home Assistant (con tempo di avvio)
+              value: avvio
+            - label: Login errato
+              value: login
+            - label: Report (anche push)
+              value: report
+            - label: Backup
+              value: backup
+            - label: Aggiornamento Core
+              value: aggiornamento_core
+            - label: Aggiornamento Supervisor
+              value: aggiornamento_supervisor
+            - label: Aggiornamento OS
+              value: aggiornamento_os
+            - label: Aggiornamento Add-on
+              value: aggiornamento_addon
+            - label: Aggiornamento Marketplace (HACS)
+              value: aggiornamento_hacs
+            - label: Riavvio programmato HA
+              value: riavvio_ha
+            - label: Alert temperatura
+              value: alert_temperatura
+            - label: Alert CPU
+              value: alert_cpu
+            - label: Alert RAM
+              value: alert_ram
+            - label: Alert disco
+              value: alert_disco
+            - label: Certificato SSL
+              value: ssl
+            - label: Ventola rack accesa
+              value: ventola_on
+            - label: Ventola rack spenta
+              value: ventola_off
+            - label: Riavvio programmato server
+              value: riavvio_server
+
+mode: queued
+max: 20
+max_exceeded: silent
+
+triggers:
+  - trigger: event
+    event_type: centro_controllo_server_evento
+
+variables:
+  push_devices: !input push_devices
+  push_services: !input push_services
+  tipi: !input tipi
+  servizi: >
+    {% set ns = namespace(l=[]) %}
+    {% for d in (push_devices if push_devices is list else [push_devices]) if d %}
+      {% set nome = device_attr(d, 'name') %}
+      {% if nome %}{% set ns.l = ns.l + ['notify.mobile_app_' ~ (nome | slugify)] %}{% endif %}
+    {% endfor %}
+    {% for s in (push_services if push_services is list else [push_services]) if s %}
+      {% set s = s | trim %}
+      {% set ns.l = ns.l + [s if s.startswith('notify.') else 'notify.' ~ s] %}
+    {% endfor %}
+    {{ ns.l | unique | list }}
+
+conditions:
+  - condition: template
+    value_template: "{{ trigger.event.data.tipo in tipi and servizi | count > 0 }}"
+
+actions:
+  - repeat:
+      for_each: "{{ servizi }}"
+      sequence:
+        - action: "{{ repeat.item }}"
+          continue_on_error: true
+          data:
+            title: "{{ trigger.event.data.titolo }}"
+            message: "{{ trigger.event.data.messaggio }}"
