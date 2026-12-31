@@ -1,0 +1,8 @@
+reset_energia:
+  fields:
+    server:
+      required: false
+      example: Proxmox
+      selector:
+        text:
+invia_report:

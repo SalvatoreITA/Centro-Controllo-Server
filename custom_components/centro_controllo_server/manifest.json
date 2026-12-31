@@ -1,0 +1,22 @@
+{
+  "domain": "centro_controllo_server",
+  "name": "Centro Controllo Server",
+  "codeowners": [
+    "@SalvatoreITA"
+  ],
+  "config_flow": true,
+  "dependencies": [],
+  "after_dependencies": [
+    "hassio",
+    "backup",
+    "hacs",
+    "marketplace"
+  ],
+  "documentation": "https://github.com/SalvatoreITA/Centro-Controllo-Server",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/SalvatoreITA/Centro-Controllo-Server/issues",
+  "requirements": [],
+  "version": "3.3.1",
+  "single_config_entry": true
+}
