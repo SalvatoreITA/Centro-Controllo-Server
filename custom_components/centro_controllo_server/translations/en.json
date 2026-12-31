@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Server Control Center",
+        "description": "General settings. Add servers now or later from Configure.",
+        "data": {
+          "nome": "Name",
+          "costo_energia": "Energy cost (€/kWh)",
+          "aggiungi_server": "Add a server now"
+        }
+      },
+      "server": {
+        "title": "Add server",
+        "description": "Fill in only the sensors you have: at least one of temperature, CPU, RAM, disk or power.",
+        "data": {
+          "nome": "Server name",
+          "sensore_temperatura": "CPU temperature sensor",
+          "sensore_cpu": "CPU usage sensor (%)",
+          "sensore_ram": "RAM usage sensor (%)",
+          "sensore_disco": "Disk usage sensor (%)",
+          "sensore_potenza": "Power sensor (W)",
+          "sensore_last_boot": "Last boot sensor",
+          "sensore_ssl": "SSL certificate sensor",
+          "ventola": "Rack fan",
+          "sensore_temperatura_rack": "Rack temperature sensor (empty = CPU temperature)",
+          "entita_riavvio": "Reboot button/script/switch",
+          "host_home_assistant": "This machine hosts Home Assistant (reboot via hassio.host_reboot)",
+          "sensore_ram_usata": "RAM used (e.g. sensor.memory_use)",
+          "sensore_ram_libera": "RAM free (e.g. sensor.memory_free)",
+          "sensore_disco_usato": "Disk used (e.g. sensor.disk_use)",
+          "sensore_disco_libero": "Disk free (e.g. sensor.disk_free)"
+        }
+      }
+    },
+    "error": {
+      "nessun_sensore": "Provide at least one of temperature, CPU, RAM, disk or power.",
+      "nome_vuoto": "Give the server a name.",
+      "nome_doppio": "A server with this name already exists."
+    },
+    "abort": {
+      "already_configured": "Already configured: use Configure.",
+      "single_instance_allowed": "Already configured: use Configure."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Server Control Center",
+        "menu_options": {
+          "impostazioni": "General settings (name, energy cost)",
+          "aggiungi_server": "Add server",
+          "modifica_server": "Edit server",
+          "rimuovi_server": "Remove server"
+        }
+      },
+      "impostazioni": {
+        "title": "General settings",
+        "data": {
+          "nome": "Name",
+          "costo_energia": "Energy cost (€/kWh)"
+        }
+      },
+      "aggiungi_server": {
+        "title": "Add server",
+        "description": "At least one of temperature, CPU, RAM, disk or power is required.",
+        "data": {
+          "nome": "Server name",
+          "sensore_temperatura": "CPU temperature sensor",
+          "sensore_cpu": "CPU usage sensor (%)",
+          "sensore_ram": "RAM usage sensor (%)",
+          "sensore_disco": "Disk usage sensor (%)",
+          "sensore_potenza": "Power sensor (W)",
+          "sensore_last_boot": "Last boot sensor",
+          "sensore_ssl": "SSL certificate sensor",
+          "ventola": "Rack fan",
+          "sensore_temperatura_rack": "Rack temperature sensor (empty = CPU temperature)",
+          "entita_riavvio": "Reboot button/script/switch",
+          "host_home_assistant": "This machine hosts Home Assistant (reboot via hassio.host_reboot)",
+          "sensore_ram_usata": "RAM used (e.g. sensor.memory_use)",
+          "sensore_ram_libera": "RAM free (e.g. sensor.memory_free)",
+          "sensore_disco_usato": "Disk used (e.g. sensor.disk_use)",
+          "sensore_disco_libero": "Disk free (e.g. sensor.disk_free)"
+        }
+      },
+      "modifica_server": {
+        "title": "Edit server",
+        "data": {
+          "server_id": "Server"
+        }
+      },
+      "dati_server": {
+        "title": "Edit {server}",
+        "data": {
+          "nome": "Server name",
+          "sensore_temperatura": "CPU temperature sensor",
+          "sensore_cpu": "CPU usage sensor (%)",
+          "sensore_ram": "RAM usage sensor (%)",
+          "sensore_disco": "Disk usage sensor (%)",
+          "sensore_potenza": "Power sensor (W)",
+          "sensore_last_boot": "Last boot sensor",
+          "sensore_ssl": "SSL certificate sensor",
+          "ventola": "Rack fan",
+          "sensore_temperatura_rack": "Rack temperature sensor (empty = CPU temperature)",
+          "entita_riavvio": "Reboot button/script/switch",
+          "host_home_assistant": "This machine hosts Home Assistant (reboot via hassio.host_reboot)",
+          "sensore_ram_usata": "RAM used (e.g. sensor.memory_use)",
+          "sensore_ram_libera": "RAM free (e.g. sensor.memory_free)",
+          "sensore_disco_usato": "Disk used (e.g. sensor.disk_use)",
+          "sensore_disco_libero": "Disk free (e.g. sensor.disk_free)"
+        }
+      },
+      "rimuovi_server": {
+        "title": "Remove server",
+        "description": "Saved statistics and settings are deleted too.",
+        "data": {
+          "server_ids": "Servers to remove"
+        }
+      }
+    },
+    "error": {
+      "nessun_sensore": "Provide at least one of temperature, CPU, RAM, disk or power.",
+      "nome_vuoto": "Give the server a name.",
+      "nome_doppio": "A server with this name already exists."
+    }
+  },
+  "services": {
+    "reset_energia": {
+      "name": "Reset energy",
+      "description": "Reset energy and cost counters of a server (or all).",
+      "fields": {
+        "server": {
+          "name": "Server",
+          "description": "Server name. Empty = all."
+        }
+      }
+    },
+    "invia_report": {
+      "name": "Send report",
+      "description": "Generate the Home Assistant report now."
+    }
+  }
+}

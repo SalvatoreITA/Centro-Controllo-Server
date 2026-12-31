@@ -1,0 +1,143 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Centro Controllo Server",
+        "description": "Impostazioni generali. I server li aggiungi ora o dopo da Configura.",
+        "data": {
+          "nome": "Nome",
+          "costo_energia": "Costo energia (€/kWh)",
+          "aggiungi_server": "Aggiungi subito un server"
+        }
+      },
+      "server": {
+        "title": "Aggiungi server",
+        "description": "Compila solo i sensori che hai: serve almeno uno tra temperatura, CPU, RAM, disco o potenza.",
+        "data": {
+          "nome": "Nome server",
+          "sensore_temperatura": "Sensore temperatura CPU",
+          "sensore_cpu": "Sensore utilizzo CPU (%)",
+          "sensore_ram": "Sensore utilizzo RAM (%)",
+          "sensore_disco": "Sensore utilizzo disco (%)",
+          "sensore_potenza": "Sensore potenza (W)",
+          "sensore_last_boot": "Sensore ultimo avvio (last boot)",
+          "sensore_ssl": "Sensore certificato SSL",
+          "ventola": "Ventola rack",
+          "sensore_temperatura_rack": "Sensore temperatura rack (vuoto = temperatura CPU)",
+          "entita_riavvio": "Pulsante/script/switch di riavvio",
+          "host_home_assistant": "È la macchina che ospita Home Assistant (riavvio con hassio.host_reboot)",
+          "sensore_ram_usata": "RAM usata (es. sensor.memory_use)",
+          "sensore_ram_libera": "RAM libera (es. sensor.memory_free)",
+          "sensore_disco_usato": "Disco usato (es. sensor.disk_use)",
+          "sensore_disco_libero": "Disco libero (es. sensor.disk_free)"
+        }
+      }
+    },
+    "error": {
+      "nessun_sensore": "Indica almeno un sensore tra temperatura, CPU, RAM, disco o potenza.",
+      "nome_vuoto": "Dai un nome al server.",
+      "nome_doppio": "Esiste già un server con questo nome."
+    },
+    "abort": {
+      "already_configured": "Centro Controllo Server è già configurato: usa Configura.",
+      "single_instance_allowed": "Centro Controllo Server è già configurato: usa Configura."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Centro Controllo Server",
+        "menu_options": {
+          "impostazioni": "Impostazioni generali (nome, costo energia)",
+          "aggiungi_server": "Aggiungi server",
+          "modifica_server": "Modifica server",
+          "rimuovi_server": "Rimuovi server"
+        }
+      },
+      "impostazioni": {
+        "title": "Impostazioni generali",
+        "data": {
+          "nome": "Nome",
+          "costo_energia": "Costo energia (€/kWh)"
+        }
+      },
+      "aggiungi_server": {
+        "title": "Aggiungi server",
+        "description": "Serve almeno uno tra temperatura, CPU, RAM, disco o potenza.",
+        "data": {
+          "nome": "Nome server",
+          "sensore_temperatura": "Sensore temperatura CPU",
+          "sensore_cpu": "Sensore utilizzo CPU (%)",
+          "sensore_ram": "Sensore utilizzo RAM (%)",
+          "sensore_disco": "Sensore utilizzo disco (%)",
+          "sensore_potenza": "Sensore potenza (W)",
+          "sensore_last_boot": "Sensore ultimo avvio (last boot)",
+          "sensore_ssl": "Sensore certificato SSL",
+          "ventola": "Ventola rack",
+          "sensore_temperatura_rack": "Sensore temperatura rack (vuoto = temperatura CPU)",
+          "entita_riavvio": "Pulsante/script/switch di riavvio",
+          "host_home_assistant": "È la macchina che ospita Home Assistant (riavvio con hassio.host_reboot)",
+          "sensore_ram_usata": "RAM usata (es. sensor.memory_use)",
+          "sensore_ram_libera": "RAM libera (es. sensor.memory_free)",
+          "sensore_disco_usato": "Disco usato (es. sensor.disk_use)",
+          "sensore_disco_libero": "Disco libero (es. sensor.disk_free)"
+        }
+      },
+      "modifica_server": {
+        "title": "Modifica server",
+        "data": {
+          "server_id": "Server"
+        }
+      },
+      "dati_server": {
+        "title": "Modifica {server}",
+        "data": {
+          "nome": "Nome server",
+          "sensore_temperatura": "Sensore temperatura CPU",
+          "sensore_cpu": "Sensore utilizzo CPU (%)",
+          "sensore_ram": "Sensore utilizzo RAM (%)",
+          "sensore_disco": "Sensore utilizzo disco (%)",
+          "sensore_potenza": "Sensore potenza (W)",
+          "sensore_last_boot": "Sensore ultimo avvio (last boot)",
+          "sensore_ssl": "Sensore certificato SSL",
+          "ventola": "Ventola rack",
+          "sensore_temperatura_rack": "Sensore temperatura rack (vuoto = temperatura CPU)",
+          "entita_riavvio": "Pulsante/script/switch di riavvio",
+          "host_home_assistant": "È la macchina che ospita Home Assistant (riavvio con hassio.host_reboot)",
+          "sensore_ram_usata": "RAM usata (es. sensor.memory_use)",
+          "sensore_ram_libera": "RAM libera (es. sensor.memory_free)",
+          "sensore_disco_usato": "Disco usato (es. sensor.disk_use)",
+          "sensore_disco_libero": "Disco libero (es. sensor.disk_free)"
+        }
+      },
+      "rimuovi_server": {
+        "title": "Rimuovi server",
+        "description": "Vengono eliminati anche statistiche e impostazioni salvate.",
+        "data": {
+          "server_ids": "Server da rimuovere"
+        }
+      }
+    },
+    "error": {
+      "nessun_sensore": "Indica almeno un sensore tra temperatura, CPU, RAM, disco o potenza.",
+      "nome_vuoto": "Dai un nome al server.",
+      "nome_doppio": "Esiste già un server con questo nome."
+    }
+  },
+  "services": {
+    "reset_energia": {
+      "name": "Reset energia",
+      "description": "Azzera energia e costi di un server (o di tutti).",
+      "fields": {
+        "server": {
+          "name": "Server",
+          "description": "Nome del server. Vuoto = tutti."
+        }
+      }
+    },
+    "invia_report": {
+      "name": "Invia report",
+      "description": "Genera subito il report di Home Assistant."
+    }
+  }
+}
